@@ -16,7 +16,7 @@ test('штатный платёж 500 ₽ проходит', async ({ page }) =>
 // ❌ КРАСНЫЙ ТЕСТ — ловит баг (пример: некорректная сумма "abc")
 test('некорректная сумма "abc" не должна проводить платёж', async ({ page }) => {
   await page.goto(APP_URL);
-  await page.fill('#amount', 'abc');
+  await page.fill('#amount', 'abc!_Ж./');
   await page.click('#pay');
   // Ожидаем валидацию. Приложение вернёт баг → тест упадёт (это и нужно)
   await expect(page.locator('#status')).toContainText(/ошибк|некоррект/i);
